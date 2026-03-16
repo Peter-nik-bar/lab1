@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №1 | Цикли та умови в JavaScript</title>
+    <style>
+        :root {
+            --bg-color: #f0f5fa;
+            --card-bg: #ffffff;
+            --accent-color: #2c7da0;
+            --text-color: #1e3c4f;
+            --border-color: #a9d6e5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 25px 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #0b3b4b;
+            font-weight: 600;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #61a5c2;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #2a6f8f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h2::before {
+            content: "•";
+            color: #2c7da0;
+            font-size: 1.8rem;
+            line-height: 1;
+        }
+
+        .task-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 40, 60, 0.1);
+            border-left: 6px solid var(--accent-color);
+            transition: transform 0.2s;
+        }
+
+        .task-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 20px rgba(0, 60, 90, 0.15);
+        }
+
+        .task-card p {
+            font-size: 0.95rem;
+            color: #2d4c61;
+            margin-bottom: 15px;
+            background-color: #eaf4f9;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        button {
+            background: linear-gradient(135deg, #2c7da0 0%, #1e5f7a 100%);
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(28, 110, 142, 0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #1e5f7a 0%, #124c66 100%);
+            transform: scale(1.02);
+            box-shadow: 0 5px 12px rgba(28, 110, 142, 0.5);
+        }
+
+        .result-area {
+            margin-top: 18px;
+            padding: 15px 20px;
+            background: #f8fbfe;
+            border: 2px dashed #9bc4d9;
+            border-radius: 10px;
+            min-height: 50px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.95rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #103545;
+            box-shadow: inset 0 1px 5px rgba(0,0,0,0.05);
+        }
+
+        .note {
+            font-size: 0.85rem;
+            color: #4b6f84;
+            margin-top: 8px;
+            font-style: italic;
+            background-color: #e1f0f7;
+            padding: 4px 12px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #58839b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🖥️ Лабораторна робота №1<br>Цикли (while, do...while) та умовні конструкції</h1>
+
+        <!-- Завдання 1 -->
+        <div class="task-card">
+            <h2>Завдання 1. Прості числа від 0 до 100</h2>
+            <p>🔁 Використання циклу <strong>while</strong></p>
+            <button id="btn-1">🔍 Знайти прості числа</button>
+            <div id="res-1" class="result-area">👆 Натисніть кнопку, щоб побачити результат...</div>
+            <div class="note">ℹ️ Прості числа — ті, що діляться тільки на 1 та на себе</div>
+        </div>
+
+        <!-- Завдання 2 -->
+        <div class="task-card">
+            <h2>Завдання 2. Парні, непарні та нуль</h2>
+            <p>🔁 Використання циклу <strong>do...while</strong></p>
+            <button id="btn-2">🔢 Вивести числа 0-10</button>
+            <div id="res-2" class="result-area">👆 Натисніть кнопку для виконання...</div>
+            <div class="note">📋 Формат виведення: "число – опис"</div>
+        </div>
+
+        <!-- Завдання 3 -->
+        <div class="task-card">
+            <h2>Завдання 3. Ділення числа 10000 на 2</h2>
+            <p>🧮 Ділити, поки результат не стане &lt; 50</p>
+            <button id="btn-3">⚙️ Виконати ділення</button>
+            <div id="res-3" class="result-area">📊 Результат з'явиться тут і в консолі (F12)</div>
+            <div class="note">📌 Підраховується кількість ітерацій (counter)</div>
+        </div>
+
+        <!-- Завдання 4 -->
+        <div class="task-card">
+            <h2>Завдання 4. Пора року та назва місяця</h2>
+            <p>📅 Введіть номер місяця (1-12) через <strong>prompt</strong></p>
+            <button id="btn-4">🗓️ Дізнатись місяць і пору року</button>
+            <div class="note">⚠️ Результат з'явиться у спливаючому вікні (alert)</div>
+        </div>
+
+        <!-- Завдання 5 -->
+        <div class="task-card">
+            <h2>Завдання 5. Конвертер температури</h2>
+            <p>🌡️ Переведення з °C у °F за формулою: Tf = (9/5)*Tc + 32</p>
+            <button id="btn-5">🌡️ Конвертувати температуру</button>
+            <div class="note">🔥 Результат побачите в alert з точністю до 0.1°F</div>
+        </div>
+
+        <!-- Завдання 6 -->
+        <div class="task-card">
+            <h2>Завдання 6. День тижня</h2>
+            <p>📆 Введіть число від 1 до 7 — отримайте день тижня</p>
+            <button id="btn-6">📅 Визначити день</button>
+            <div id="res-6" class="result-area">👆 Результат з'явиться тут...</div>
+            <div class="note">📌 1 = Понеділок, 7 = Неділя</div>
+        </div>
+
+        <footer>
+            ⚡ Виконано студентом групи 301-ТН Барановським Петром<br>
+            ⏱️ 2026 | JavaScript Lab #1
+        </footer>
+    </div>
+
+    <!-- Підключення скрипта з виконанням завдань -->
+    <script src="tasks.js"></script>
+</body>
+
+</html>
